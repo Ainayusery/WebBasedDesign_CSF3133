@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CGPA Calculator</title>
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>CGPA Calculator</h2>
+
+        <label>Student Name:</label>
+        <input type="text" id="studentName" value="Aisyah" readonly>
+
+        <br><br>
+
+        <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+        <div id="result"></div>
+
+    </div>
+
+
+    <script>
+
+        // 1. Store course details as objects in an array
+
+        let courses = [
+            { courseName: "Programming", creditHours: 3, gradePoint: 4.00 },
+            { courseName: "Database", creditHours: 3, gradePoint: 3.50 },
+            { courseName: "Mathematics", creditHours: 4, gradePoint: 3.00 },
+            { courseName: "English", creditHours: 2, gradePoint: 3.50 },
+            { courseName: "Networking", creditHours: 3, gradePoint: 3.00 }
+        ];
+
+
+        // 2. Calculate CGPA button calls a function using onclick
+
+        function calculateCGPA() {
+
+            let studentName = document.getElementById("studentName").value;
+
+
+            // 3. Loop through courses to calculate total credit hours
+            // and total grade points
+
+            let totalCreditHours = 0;
+            let totalGradePoints = 0;
+
+            for (let i = 0; i < courses.length; i++) {
+
+                totalCreditHours += courses[i].creditHours;
+
+                totalGradePoints +=
+                    courses[i].creditHours * courses[i].gradePoint;
+
+            }
+
+
+            // 4. Calculate CGPA using arithmetic operators
+            // and determine academic status using if...else
+
+            let cgpa = totalGradePoints / totalCreditHours;
+
+            let status;
+
+            if (cgpa >= 3.70) {
+                status = "Excellent";
+            }
+            else if (cgpa >= 3.00) {
+                status = "Good";
+            }
+            else if (cgpa >= 2.00) {
+                status = "Satisfactory";
+            }
+            else {
+                status = "Poor";
+            }
+
+
+            // 5. Display total credit hours, total grade points,
+            // CGPA using toFixed(2), and academic status
+
+            document.getElementById("result").innerHTML = `
+
+                <h3>CGPA Result</h3>
+
+                Student Name: ${studentName}<br>
+
+                Total Credit Hours: ${totalCreditHours}<br>
+
+                Total Grade Points: ${totalGradePoints.toFixed(2)}<br>
+
+                CGPA: ${cgpa.toFixed(2)}<br>
+
+                Academic Status: ${status}
+
+            `;
+
+        }
+
+    </script>
+
+</body>
+</html>
